@@ -3,7 +3,8 @@ function updateClock() {
    const date = document.getElementById("date")
 
    const now = new Date();
-   const hours = now.getHours() % 12 || 12;
+   let hours = now.getHours() % 12 || 12;
+   hours = hours.toString().padStart(2, "0");
    const minutes = now.getMinutes().toString().padStart(2, "0");
    const seconds = now.getSeconds().toString().padStart(2, "0")
    const ampm = now.getHours() >= 12 ? "PM" : "AM"
@@ -17,7 +18,7 @@ function updateClock() {
 
    const dateString = now.toLocaleDateString(undefined, options)
 
-   time.textContent = `${hours} : ${minutes} : ${seconds} : ${ampm}`
+   time.textContent = `${hours} : ${minutes} : ${seconds} ${ampm}`
 
    date.textContent = dateString
 
